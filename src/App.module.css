@@ -1,0 +1,206 @@
+/* Контейнер приложения */
+.root {
+	max-width: 1280px;
+	min-width: 250px;
+	background: white;
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+	padding-bottom: 30px;
+}
+
+/* Заголовок */
+.title {
+	background: linear-gradient(90deg, #4a6fa5, #6d9dc5);
+	color: white;
+	margin: 0;
+	padding: 25px;
+	font-size: 28px;
+	font-weight: 600;
+	text-align: center;
+}
+
+/* Список */
+.todoList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Элемент списка */
+.todoItem {
+	padding: 18px 24px;
+	border-bottom: 1px solid #f0f0f0;
+	display: flex;
+	align-items: center;
+	transition: all 0.3s ease;
+	font-size: 16px;
+}
+
+.todoItem:hover {
+	background-color: #f8f9fa;
+}
+
+.todoItem:last-child {
+	border-bottom: none;
+}
+
+.update {
+	margin-right: 10px;
+}
+
+/* Номер перед элементом */
+.todoId {
+	display: inline-block;
+	width: 160px;
+	font-weight: bold;
+	color: #4a6fa5;
+	margin-right: 20px;
+	font-size: 14px;
+	opacity: 0.8;
+	flex-shrink: 0;
+	/* Чтобы не сжимался */
+}
+
+/* Текст элемента */
+.todoText {
+	flex-grow: 1;
+	color: #333;
+}
+
+/* Кнопка */
+.button {
+	display: block;
+	margin: 30px auto;
+	padding: 14px 32px;
+	font-size: 16px;
+	font-weight: 600;
+	color: white;
+	background: linear-gradient(90deg, #4a6fa5, #6d9dc5);
+	border: none;
+	border-radius: 50px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 15px rgba(74, 111, 165, 0.3);
+	position: relative;
+	overflow: hidden;
+}
+
+.delete {
+	background-color: rgb(222, 101, 101);
+	margin-left: 15px;
+}
+
+.error {
+	color: rgb(168, 36, 36);
+}
+
+.delete:hover {
+	border-color: rgb(168, 36, 36);
+}
+
+.button:hover {
+	box-shadow: 0 6px 20px rgba(74, 111, 165, 0.4);
+	background: linear-gradient(90deg, #3a5f95, #5d8db5);
+}
+
+.button:active {
+	box-shadow: 0 3px 10px rgba(74, 111, 165, 0.3);
+}
+
+.button:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+
+.button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.tac {
+	text-align: center;
+}
+
+.form-create {
+	display: flex;
+	flex-direction: column;
+	max-width: 50%;
+	margin: 0 auto;
+}
+
+/* Индикатор загрузки */
+.loading {
+	text-align: center;
+	padding: 60px;
+	color: #555;
+	font-size: 18px;
+	animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+	0% {
+		opacity: 0.6;
+	}
+
+	50% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0.6;
+	}
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+	.root {
+		margin: 10px;
+		border-radius: 12px;
+	}
+
+	.title {
+		padding: 20px;
+		font-size: 24px;
+	}
+
+	.todoItem {
+		padding: 15px 20px;
+		font-size: 15px;
+	}
+
+	.todoItem::before {
+		width: 40px;
+		margin-right: 15px;
+	}
+
+	.button {
+		margin: 20px;
+		padding: 12px 24px;
+		font-size: 15px;
+		width: calc(100% - 40px);
+	}
+}
+
+.wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wrap span {
+	margin-right: 5px;
+}
+
+.search-button {
+	max-height: 21px;
+	font-size: 14px;
+	padding: 1px 10px;
+	border-radius: 1px;
+	border: 1px solid black;
+	font-weight: 400;
+	line-height: normal;
+	margin-left: 10px;
+}
